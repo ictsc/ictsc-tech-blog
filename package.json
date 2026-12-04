@@ -15,7 +15,7 @@
     "@astrojs/rss": "^4.0.1",
     "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^6.4.8",
+    "astro": "^7.0.0",
     "daisyui": "^5.8.3",
     "tailwindcss": "^4.3.5",
     "zenn-content-css": "^0.5.0",
