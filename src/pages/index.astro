@@ -26,7 +26,7 @@ const posts = (await getCollection("blog"))
       {
         posts.map((post) => (
           <ArticleCard
-            href={`/${post.slug}/`}
+            href={`/${post.id}/`}
             title={post.data.title}
             tags={post.data.tags}
             date={post.data.pubDate}
