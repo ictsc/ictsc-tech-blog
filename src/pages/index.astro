@@ -5,6 +5,9 @@ import BaseLayout from "../layout/BaseLayout.astro";
 import ArticleCard from "../components/ArticleCard.astro";
 import { getCollection } from "astro:content";
 
+// 例: wordpress/2023031323173574.md の旧 WordPress ID は 3574
+const wordpressFile = /^src\/content\/blog\/wordpress\/\d*(\d{4})\.md$/;
+
 // draft は除く, pubDate 順番
 const posts = (await getCollection("blog"))
   .filter((post) => !post.data.draft)
@@ -26,18 +29,12 @@ const posts = (await getCollection("blog"))
       {
         posts.map((post) => (
           <ArticleCard
-            href={`/${post.slug}/`}
+            href={`/${post.id}/`}
             title={post.data.title}
             tags={post.data.tags}
             date={post.data.pubDate}
             sticky={post.data.sticky}
-            wpId={(() => {
-              // wordpress/ で始まるか始まるなら id の部分を切り出す
-              // 例: wordpress/2023031323173574.md なら下四桁の 3574 が id
-              if (post.id.startsWith("wordpress/")) {
-                return post.id.split("/")[1].slice(-7, -3);
-              }
-            })()}
+            wpId={post.filePath?.match(wordpressFile)?.[1]}
           />
         ))
       }
