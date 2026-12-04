@@ -1,6 +1,53 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+@source "../";
+
+@plugin "daisyui" {
+    themes: false;
+}
+
+@plugin "daisyui/theme" {
+    name: "ictsc";
+    default: true;
+    color-scheme: light;
+
+    --color-primary: #e6003a;
+    --color-primary-content: #ffffff;
+    --color-accent: #37cdbe;
+    --color-accent-content: oklch(15.3748% 0.024689 184.972959);
+    --color-neutral: #3d4451;
+    --color-neutral-content: oklch(87.7082% 0.004808 262.829219);
+    --color-base-100: #ffffff;
+    --color-base-200: oklch(93% 0 0);
+    --color-base-300: oklch(86% 0 0);
+    --color-base-content: oklch(20% 0 0);
+    --color-info: #3abff8;
+    --color-info-content: oklch(15.1705% 0.027481 231.6166);
+    --color-success: #36d399;
+    --color-success-content: oklch(15.4663% 0.030576 163.102898);
+    --color-warning: #fbbd23;
+    --color-warning-content: oklch(16.6604% 0.032836 83.424292);
+    --color-error: #f87272;
+    --color-error-content: oklch(14.2439% 0.032979 22.150603);
+
+    --radius-selector: 1.9rem;
+    --radius-field: 0.5rem;
+    --radius-box: 1rem;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+}
+
+/* Keep the container widths and mobile cutoff from the previous Tailwind config. */
+@theme {
+    --breakpoint-*: initial;
+    --breakpoint-sm: 600px;
+    --breakpoint-md: 728px;
+    --breakpoint-lg: 984px;
+}
+
+@custom-variant mobile (@media (max-width: 767px));
 
 .card-title::before {
     @apply absolute;

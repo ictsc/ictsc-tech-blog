@@ -13,10 +13,10 @@ const { meta, title } = Astro.props;
         <slot name="breadCrumbs" />
       </div>
     </div>
-    <div class="container mx-auto px-2 flex-grow">
+    <div class="container mx-auto px-2 grow">
       <p class="pt-16 text-gray-500">{meta}</p>
       <h1 class="text-3xl font-bold pb-6">{title}</h1>
-      <div class="grid md:grid-cols-1 grid-cols-2 gap-4">
+      <div class="grid mobile:grid-cols-1 grid-cols-2 gap-4">
         <slot />
       </div>
     </div>

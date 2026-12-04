@@ -6,15 +6,15 @@ const { href, title, tags, date, sticky = false, wpId } = Astro.props;
 ---
 
 <div
-  class={`card card-bordered bg-base-100 text-base-content ${
-    sticky && "md:col-span-1 col-span-2"
+  class={`card card-lg card-border bg-base-100 text-base-content ${
+    sticky && "mobile:col-span-1 col-span-2"
   }`}
   data-wp-id={wpId}
   data-wp-href={wpId == null ? null : href}
 >
   <div class="card-body">
-    <h2 class="card-title">
-      <a class="card-title" href={href}>{title}</a>
+    <h2 class="card-title leading-7">
+      <a class="card-title leading-7" href={href}>{title}</a>
     </h2>
     <div class="py-2 text-gray-500"><FormatDate date={date} /></div>
     <div class="flex flex-wrap gap-2">
