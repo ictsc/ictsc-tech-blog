@@ -19,7 +19,7 @@
     "daisyui": "^5.8.3",
     "tailwindcss": "^4.3.5",
     "zenn-content-css": "^0.5.0",
-    "zenn-markdown-html": "^0.1.150"
+    "zenn-markdown-html": "^0.5.0"
   },
   "devDependencies": {
     "prettier": "^3.0.0",
